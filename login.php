@@ -2,7 +2,7 @@
 session_start();
 require_once 'includes/config.php';
 require_once 'includes/functions.php';
-
+// echo(password_hash("Administrateur",PASSWORD_DEFAULT));
 // Redirection si déjà connecté
 if (isLoggedIn()) {
     redirectBasedOnRole();

@@ -382,12 +382,132 @@
             z-index: 1050;
             min-width: 300px;
         }
-        .info-box {
-            border-left: 4px solid #17a2b8;
-        }
-        .tarifs-box {
-            border-left: 4px solid #28a745;
-        }
+
+        @media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%); /* Cache la sidebar */
+        width: 280px;
+    }
+    .sidebar.show {
+        transform: translateX(0); /* Affiche quand classe 'show' */
+    }
+    .sidebar-overlay {
+        display: none;
+        /* Overlay sombre derrière */
+    }
+    .sidebar-overlay.show {
+        display: block;
+    }
+}
+.sidebar {
+    position: fixed; /* Fixe la sidebar à gauche */
+    top: 0;
+    left: 0;
+    width: 250px; /* Largeur fixe */
+    z-index: 1000;
+    padding-top: 56px; /* Compense la navbar */
+}
+.main-content {
+    margin-left: 250px; /* Décale le contenu pour la sidebar */
+}
+.navbar .dropdown-menu {
+    position: absolute !important;
+    right: 0 !important; /* Aligné à droite */
+    left: auto !important;
+}
+@media (max-width: 576px) {
+    .navbar .dropdown-menu {
+        position: fixed !important;
+        top: 56px !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important; /* Prend toute la largeur */
+    }
+}
+.table-responsive {
+    overflow-x: auto; /* Scroll horizontal sur petits écrans */
+    -webkit-overflow-scrolling: touch; /* Smooth scroll sur iOS */
+}
+
+@media (max-width: 768px) {
+    table {
+        font-size: 0.85rem; /* Taille de police réduite */
+    }
+    .table th, .table td {
+        padding: 0.5rem; /* Padding réduit */
+    }
+}
+.new-order-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+}
+
+@media (max-width: 576px) {
+    .new-order-btn {
+        width: 50px;  /* Plus petit sur mobile */
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 1.2rem;
+    }
+}
+@media (max-width: 576px) {
+    .modal-dialog {
+        margin: 0.5rem; /* Marges réduites */
+    }
+    .modal-content {
+        border-radius: 0.3rem; /* Bordures adaptées */
+    }
+}
+@media (max-width: 576px) {
+    .form-control, .form-select {
+        font-size: 16px; /* Empêche le zoom automatique iOS */
+    }
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 123, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
+}
+.new-order-btn {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 123, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
+}
+.new-order-btn {
+    animation: pulse 2s infinite;
+}
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+@media (max-width: 768px) {
+    .section-content {
+        padding-top: 70px; /* Moins d'espace sur mobile */
+    }
+    .card-body {
+        padding: 1rem; /* Padding réduit */
+    }
+    .btn-lg {
+        padding: 0.5rem 1rem; /* Boutons plus compacts */
+    }
+}
     </style>
 </head>
 <body>
@@ -529,12 +649,12 @@
                                                 Dépenses ce mois
                                             </div>
                                             <div class="h5 mb-0 font-weight-bold text-gray-800">
-                                                <?php echo number_format($total_depenses_mois, 2) . " €"; ?>
+                                                <?php echo number_format($total_depenses_mois, 2) . "fcfa"; ?>
                                             </div>
                                         </div>
-                                        <div class="col-auto">
+                                        <!-- <div class="col-auto">
                                             <i class="fas fa-euro-sign fa-2x text-gray-300"></i>
-                                        </div>
+                                        </div> -->
                                     </div>
                                 </div>
                             </div>
@@ -610,7 +730,7 @@
                                                         <td>#<?php echo htmlspecialchars($commande['Id_Commande']); ?></td>
                                                         <td><?php echo htmlspecialchars($commande['Description_colis']); ?></td>
                                                         <td><?php echo htmlspecialchars($commande['Adresse_Arrivee']); ?></td>
-                                                        <td><?php echo htmlspecialchars($commande['Montant']); ?> €</td>
+                                                        <td><?php echo htmlspecialchars($commande['Montant']); ?>fcfa</td>
                                                         <td>
                                                             <?php 
                                                             $badge_class = '';
@@ -697,7 +817,7 @@
                                             </div>
                                         </div>
                                         <div class="col-6">
-                                            <div class="h5 mb-0"><?php echo $stats_existent ? number_format($resultat_stats['total_depenses'] ?? 0, 2) : '0.00'; ?> €</div>
+                                            <div class="h5 mb-0"><?php echo $stats_existent ? number_format($resultat_stats['total_depenses'] ?? 0, 2) : '0.00'; ?>fcfa</div>
                                             <small class="text-muted">Total dépensé</small>
                                         </div>
                                     </div>
@@ -765,60 +885,54 @@
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div class="card shadow mb-4 info-box">
+                            <div class="card shadow mb-4">
                                 <div class="card-header">
                                     <h6 class="card-title mb-0"><i class="fas fa-info-circle me-2"></i>Informations importantes</h6>
                                 </div>
                                 <div class="card-body">
-                                    <div class="card bg-light border-0">
-                                        <div class="card-body">
-                                            <h6>Instructions pour votre commande :</h6>
-                                            <ul class="mb-0 ps-3">
-                                                <li><strong>Description :</strong> Décrivez précisément votre colis</li>
-                                                <li><strong>Adresses :</strong> Vérifiez bien les adresses de départ et livraison</li>
-                                                <li><strong>Montant :</strong> Indiquez le montant réel de la commande</li>
-                                                <li><strong>Statut :</strong> Votre commande sera en "en attente" jusqu'à l'assignation d'un livreur</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="card bg-warning border-0 mt-3">
-                                        <div class="card-body">
-                                            <h6><i class="fas fa-exclamation-triangle me-2"></i>Important</h6>
-                                            <p class="mb-0">Un livreur sera assigné à votre commande dans les 24 heures. Vous recevrez une notification.</p>
-                                        </div>
+                                    <!-- <div class="alert alert-info"> -->
+                                        <h6>Instructions pour votre commande :</h6>
+                                        <ul class="mb-0 ps-3">
+                                            <li><strong>Description :</strong> Décrivez précisément votre colis</li>
+                                            <li><strong>Adresses :</strong> Vérifiez bien les adresses de départ et livraison</li>
+                                            <li><strong>Montant :</strong> Indiquez le montant réel de la commande</li>
+                                            <li><strong>Statut :</strong> Votre commande sera en "en attente" jusqu'à l'assignation d'un livreur</li>
+                                        </ul>
+                                    <!-- </div> -->
+                                    <div class="alert alert-warning">
+                                        <h6><i class="fas fa-exclamation-triangle me-2"></i>Important</h6>
+                                        <p class="mb-0">Un livreur sera assigné à votre commande dans les 24 heures. Vous recevrez une notification.</p>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="card shadow tarifs-box">
+                            <div class="card shadow">
                                 <div class="card-header">
                                     <h6 class="card-title mb-0"><i class="fas fa-tags me-2"></i>Nos tarifs</h6>
                                 </div>
                                 <div class="card-body">
-                                    <div class="card bg-success text-white border-0">
-                                        <div class="card-body">
-                                            <h6>Les tarifs de livraison :</h6>
-                                            <ul class="mb-0 ps-3">
-                                                <li><strong>AGONTIKON :</strong> 600</li>
-                                                <li><strong>AGLA :</strong> 800</li>
-                                                <li><strong>AKPAKPA :</strong> 1000</li>
-                                                <li><strong>CADJEHOUN :</strong> 600</li>
-                                                <li><strong>CALAVI :</strong> 1000-1500</li>
-                                                <li><strong>FIDJROSSE :</strong> 1000</li>
-                                                <li><strong>FIFADJI :</strong> 900</li>
-                                                <li><strong>GANHI :</strong> 500</li>
-                                                <li><strong>GODOMEY :</strong> 1000-1500</li>
-                                                <li><strong>JERICHO :</strong> 600</li>
-                                                <li><strong>MENOTIN :</strong> 1000</li>
-                                                <li><strong>MISSEBO :</strong> 600</li>
-                                                <li><strong>SAINTE-RITA :</strong> 500</li>
-                                                <li><strong>SAINT-CECILE :</strong> 500</li>
-                                                <li><strong>VEDOKO :</strong> 600</li>
-                                                <li><strong>VODJE :</strong> 600</li>
-                                                <li><strong>ZONGO :</strong> 500</li>
-                                            </ul>
-                                        </div>
-                                    </div>
+                                    <!-- <div class="alert alert-success"> -->
+                                        <h6>Les tarifs de livraison :</h6>
+                                        <ul class="mb-0 ps-3">
+                                            <li><strong>AGONTIKON :</strong> 600</li>
+                                            <li><strong>AGLA :</strong> 800</li>
+                                            <li><strong>AKPAKPA :</strong> 1000</li>
+                                            <li><strong>CADJEHOUN :</strong> 600</li>
+                                            <li><strong>CALAVI :</strong> 1000-1500</li>
+                                            <li><strong>FIDJROSSE :</strong> 1000</li>
+                                            <li><strong>FIFADJI :</strong> 900</li>
+                                            <li><strong>GANHI :</strong> 500</li>
+                                            <li><strong>GODOMEY :</strong> 1000-1500</li>
+                                            <li><strong>JERICHO :</strong> 600</li>
+                                            <li><strong>MENOTIN :</strong> 1000</li>
+                                            <li><strong>MISSEBO :</strong> 600</li>
+                                            <li><strong>SAINTE-RITA :</strong> 500</li>
+                                            <li><strong>SAINT-CECILE :</strong> 500</li>
+                                            <li><strong>VEDOKO :</strong> 600</li>
+                                            <li><strong>VODJE :</strong> 600</li>
+                                            <li><strong>ZONGO :</strong> 500</li>
+                                        </ul>
+                                    <!-- </div> -->
                                 </div>
                             </div>
                         </div>
@@ -853,7 +967,7 @@
                                             <td>#<?php echo htmlspecialchars($commande['Id_Commande']); ?></td>
                                             <td><?php echo htmlspecialchars($commande['Description_colis']); ?></td>
                                             <td><?php echo htmlspecialchars($commande['Adresse_Arrivee']); ?></td>
-                                            <td><?php echo htmlspecialchars($commande['Montant']); ?> €</td>
+                                            <td><?php echo htmlspecialchars($commande['Montant']); ?>fcfa</td>
                                             <td><?php echo date('d/m/Y', strtotime($commande['Date_Commande'])); ?></td>
                                             <td><span class="badge bg-secondary badge-status"><?php echo htmlspecialchars($commande['Statut']); ?></span></td>
                                         </tr>
@@ -898,7 +1012,7 @@
                                             <td>#<?php echo htmlspecialchars($commande['Id_Commande']); ?></td>
                                             <td><?php echo htmlspecialchars($commande['Description_colis']); ?></td>
                                             <td><?php echo htmlspecialchars($commande['Adresse_Arrivee']); ?></td>
-                                            <td><?php echo htmlspecialchars($commande['Montant']); ?> €</td>
+                                            <td><?php echo htmlspecialchars($commande['Montant']); ?>fcfa</td>
                                             <td><?php echo date('d/m/Y', strtotime($commande['Date_Commande'])); ?></td>
                                             <td><span class="badge bg-warning badge-status"><?php echo htmlspecialchars($commande['Statut']); ?></span></td>
                                         </tr>
@@ -943,7 +1057,7 @@
                                             <td>#<?php echo htmlspecialchars($commande['Id_Commande']); ?></td>
                                             <td><?php echo htmlspecialchars($commande['Description_colis']); ?></td>
                                             <td><?php echo htmlspecialchars($commande['Adresse_Arrivee']); ?></td>
-                                            <td><?php echo htmlspecialchars($commande['Montant']); ?> €</td>
+                                            <td><?php echo htmlspecialchars($commande['Montant']); ?>fcfa</td>
                                             <td>
                                                 <?php 
                                                 $badge_class = '';
@@ -1105,9 +1219,9 @@
 
         // Initialisation
         document.addEventListener('DOMContentLoaded', function() {
-            // Gestion des messages d'alerte - SEULEMENT les alertes de notification
-            const notificationAlerts = document.querySelectorAll('.alert-fixed.alert');
-            notificationAlerts.forEach(alert => {
+            // Gestion des messages d'alerte
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
                 setTimeout(() => {
                     const bsAlert = new bootstrap.Alert(alert);
                     bsAlert.close();

@@ -283,6 +283,132 @@
             font-weight: 600;
             color: #495057;
         }
+    
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%); /* Cache la sidebar */
+        width: 280px;
+    }
+    .sidebar.show {
+        transform: translateX(0); /* Affiche quand classe 'show' */
+    }
+    .sidebar-overlay {
+        display: none;
+        /* Overlay sombre derrière */
+    }
+    .sidebar-overlay.show {
+        display: block;
+    }
+}
+.sidebar {
+    position: fixed; /* Fixe la sidebar à gauche */
+    top: 0;
+    left: 0;
+    width: 250px; /* Largeur fixe */
+    z-index: 1000;
+    padding-top: 56px; /* Compense la navbar */
+}
+.main-content {
+    margin-left: 250px; /* Décale le contenu pour la sidebar */
+}
+.navbar .dropdown-menu {
+    position: absolute !important;
+    right: 0 !important; /* Aligné à droite */
+    left: auto !important;
+}
+@media (max-width: 576px) {
+    .navbar .dropdown-menu {
+        position: fixed !important;
+        top: 56px !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important; /* Prend toute la largeur */
+    }
+}
+.table-responsive {
+    overflow-x: auto; /* Scroll horizontal sur petits écrans */
+    -webkit-overflow-scrolling: touch; /* Smooth scroll sur iOS */
+}
+
+@media (max-width: 768px) {
+    table {
+        font-size: 0.85rem; /* Taille de police réduite */
+    }
+    .table th, .table td {
+        padding: 0.5rem; /* Padding réduit */
+    }
+}
+.new-order-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+}
+
+@media (max-width: 576px) {
+    .new-order-btn {
+        width: 50px;  /* Plus petit sur mobile */
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 1.2rem;
+    }
+}
+@media (max-width: 576px) {
+    .modal-dialog {
+        margin: 0.5rem; /* Marges réduites */
+    }
+    .modal-content {
+        border-radius: 0.3rem; /* Bordures adaptées */
+    }
+}
+@media (max-width: 576px) {
+    .form-control, .form-select {
+        font-size: 16px; /* Empêche le zoom automatique iOS */
+    }
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 123, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
+}
+.new-order-btn {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 123, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
+}
+.new-order-btn {
+    animation: pulse 2s infinite;
+}
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+@media (max-width: 768px) {
+    .section-content {
+        padding-top: 70px; /* Moins d'espace sur mobile */
+    }
+    .card-body {
+        padding: 1rem; /* Padding réduit */
+    }
+    .btn-lg {
+        padding: 0.5rem 1rem; /* Boutons plus compacts */
+    }
+}
     </style>
 </head>
 <body>
@@ -292,9 +418,10 @@
             <a class="navbar-brand" href="#">
                 <i class="fas fa-motorcycle me-2"></i>ColisExpress - Livreur
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+           <button class="navbar-toggler navbar-toggler-sidebar d-lg-none" 
+        onclick="toggleSidebar()">
+    <span class="navbar-toggler-icon"></span>
+</button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <div class="navbar-nav ms-auto">
                     <div class="nav-item dropdown">
@@ -415,9 +542,9 @@
                                                 <?php echo number_format($total_revenus_mois, 2) . " fcfa"; ?>
                                             </div>
                                         </div>
-                                        <div class="col-auto">
+                                        <!-- <div class="col-auto">
                                             <i class="fas fa-euro-sign fa-2x text-gray-300"></i>
-                                        </div>
+                                        </div> -->
                                     </div>
                                 </div>
                             </div>
@@ -1122,6 +1249,29 @@
                 }, 5000);
             });
         });
+        function toggleSidebar() {
+    const sidebar = document.getElementById('sidebarMenu');
+    const overlay = document.getElementById('sidebarOverlay');
+    sidebar.classList.toggle('show');
+    overlay.classList.toggle('show');
+}
+
+// Fermer la sidebar sur mobile après clic
+function toggleSidebarMobile() {
+    if (window.innerWidth <= 768) {
+        toggleSidebar();
+    }
+}
+
+// Ajuster dynamiquement
+function handleResponsive() {
+    if (window.innerWidth > 768) {
+        // Sur desktop, s'assurer que la sidebar est visible
+        document.getElementById('sidebarMenu').classList.remove('show');
+        document.getElementById('sidebarOverlay').classList.remove('show');
+    }
+}
+window.addEventListener('resize', handleResponsive);
     </script>
 </body>
 </html>
