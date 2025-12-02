@@ -1,0 +1,31 @@
+/* Style spécifique aux commandes */
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+#estimationResult {
+    min-height: 60px;
+}
+
+.estimation-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0d6efd;
+}
+
+.invalid-feedback {
+    display: block;
+}
+
+/* Animation du formulaire */
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+    border-color: #86b7fe;
+}

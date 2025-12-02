@@ -1,0 +1,43 @@
+/* Styles spécifiques livreur */
+.card {
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.border-left-primary {
+    border-left: 4px solid #4e73df;
+}
+
+.border-left-success {
+    border-left: 4px solid #1cc88a;
+}
+
+.border-left-info {
+    border-left: 4px solid #36b9cc;
+}
+
+.border-left-warning {
+    border-left: 4px solid #f6c23e;
+}
+
+.btn-lg {
+    padding: 12px 24px;
+    font-size: 1.1rem;
+}
+
+/* Statut disponibilité */
+#toggleDisponibilite.available {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+#toggleDisponibilite.unavailable {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
